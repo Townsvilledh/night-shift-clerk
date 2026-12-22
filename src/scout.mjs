@@ -20,7 +20,7 @@ export function listFiles(root, dir = root, out = []) {
       out.push(relative(root, join(dir, entry.name)));
     }
   }
-  return out.sort();
+  return out.sort((a, b) => a.localeCompare(b));
 }
 
 function readJson(path) {
@@ -66,7 +66,7 @@ export function docsDrift(root) {
   // Broken relative links in markdown files.
   for (const file of listFiles(root).filter((f) => f.endsWith(".md"))) {
     const text = readFileSync(join(root, file), "utf8");
-    for (const match of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
+    for (const match of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       const target = match[1];
       if (/^(https?:|mailto:|#)/.test(target)) continue;
       const clean = target.split("#")[0];
