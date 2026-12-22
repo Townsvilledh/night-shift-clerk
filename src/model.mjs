@@ -40,7 +40,7 @@ export class PollinationsProvider {
         return message.role === "system" ? content : `${message.role}: ${content}`;
       })
       .join("\n\n");
-    for (let attempt = 0; attempt < 4; attempt += 1) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
       const response = await this.fetchFn(
         `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai`,
         { signal: AbortSignal.timeout(120_000) }
@@ -50,7 +50,7 @@ export class PollinationsProvider {
         return { content: text, raw: { model: "openai", route: "text.pollinations.ai GET" } };
       }
       // The anonymous tier paces replies per network; waiting is the protocol.
-      if (attempt < 3) {
+      if (attempt < 1) {
         await sleep(55_000);
         continue;
       }

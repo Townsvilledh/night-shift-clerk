@@ -67,7 +67,7 @@ export function cycleWorkflow(model) {
         input:
           "Cycle {{input.cycle}} of the night shift. Scout measured these findings:\n{{nodes.scout.content.summaryText}}\n" +
           "Which one should a human fix first, and what can wait until later in the week?",
-        retry: { maxAttempts: 3, backoffMs: 20_000, backoffFactor: 2, maxIntervalMs: 30_000 },
+        retry: { maxAttempts: 2, backoffMs: 30_000, maxIntervalMs: 30_000 },
         onError: () => ({
           update: {
             content:
