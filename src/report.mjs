@@ -24,7 +24,12 @@ export function morningReport({ runId, startedAt, endedAt, modelLabel, cycles, t
   }
   lines.push("");
   lines.push("## Analyst's note");
-  lines.push(latest?.analystNote?.trim() || "(no analyst note this run — see the log for why)");
+  const note = latest?.analystNote?.trim() ?? "";
+  lines.push(
+    note.startsWith("Echo:")
+      ? "(Echo backend ran this shift, so there is no analyst prose — deterministic severity ranking above stands.)"
+      : note || "(no analyst note this run — see the log for why)"
+  );
   lines.push("");
   lines.push("## Tirion hand-off");
   lines.push(tirion?.summary ?? "No fix was handed to Tirion this run.");

@@ -106,6 +106,12 @@ function checkpointSaver(cycleDir, runDir, cycle) {
   };
 }
 
+/** Demo/testing hook: NIGHTCLERK_STEP_DELAY_MS slows tool steps so a human can pull the plug mid-cycle. */
+async function stepDelay() {
+  const ms = Number(process.env.NIGHTCLERK_STEP_DELAY_MS ?? 0);
+  if (ms > 0) await new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
+}
+
 function createRunner({ runDir, cycleDir, cycle, model, records }) {
   const tools = new ToolRegistry();
   tools.register(
@@ -114,6 +120,7 @@ function createRunner({ runDir, cycleDir, cycle, model, records }) {
       description: "Scan the target repo for docs drift, dependency staleness, TODOs and oversized files.",
       inputSchema: { target: "string", cycle: "number" },
       execute: async ({ target }) => {
+        await stepDelay();
         const scan = await scanTarget(target);
         const summaryText =
           scan.findings.length === 0
@@ -129,7 +136,8 @@ function createRunner({ runDir, cycleDir, cycle, model, records }) {
       name: "record_cycle",
       description: "Write the cycle record to disk.",
       inputSchema: { cycle: "number", findingsJson: "string", analystNote: "string" },
-      execute: ({ findingsJson, analystNote }) => {
+      execute: async ({ findingsJson, analystNote }) => {
+        await stepDelay();
         const record = {
           cycle,
           finishedAt: new Date().toISOString(),
@@ -233,7 +241,9 @@ export async function runShift({
       logLine(runDir, { event: "cycle_already_recorded_skipped", cycle });
     } else {
       const record = await runCycle({ runDir, target, cycle, model, records });
-      if (!records.some((r) => r.cycle === cycle)) records.push(record);
+      const existing = records.findIndex((r) => r.cycle === cycle);
+      if (existing === -1) records.push(record);
+      else records[existing] = record;
     }
     cycle += 1;
     const remaining = deadline - Date.now();
