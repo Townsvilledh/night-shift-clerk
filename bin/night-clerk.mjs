@@ -26,6 +26,46 @@ const command = process.argv[2] ?? "run";
 const target = resolve(arg("target", "."));
 const runsRoot = resolve(arg("runs", "runs"));
 
+import { existsSync, readFileSync } from "node:fs";
+import { summariseShiftLog } from "../src/status.mjs";
+
+function printStatusSummary({ startedAt, deadline, lastHeartbeat, cyclesFinished, lastEvent }, runDir) {
+  const now = new Date();
+  let started = startedAt ? new Date(startedAt) : undefined;
+  let dl = deadline ? new Date(deadline) : undefined;
+  const elapsed = started ? ((now - started)/1000/60).toFixed(1) : undefined;
+  const finished = existsSync(join(runDir, "summary.json"));
+  console.log((`\nNight Shift Status for ${runDir}`));
+  if (!startedAt) {
+    console.log("Not started or log missing.");
+    return;
+  }
+  console.log(`  Started:   ${startedAt}`);
+  if (deadline) console.log(`  Deadline:  ${deadline}`);
+  if (elapsed) console.log(`  Elapsed min: ${elapsed}`);
+  if (cyclesFinished !== undefined) console.log(`  Cycles finished: ${cyclesFinished}`);
+  if (lastHeartbeat) console.log(`  Last heartbeat: ${lastHeartbeat}`);
+  if (lastEvent) console.log(`  Last event: ${lastEvent}`);
+  console.log(`  Summary exists: ${finished ? "yes" : "no"}`);
+}
+
+if (command === "status") {
+  const runId = arg("run-id", undefined);
+  if (!runId) {
+    console.error("status requires --run-id <id>");
+    process.exit(1);
+  }
+  const runDir = join(runsRoot, runId);
+  let lines = [];
+  try {
+    lines = readFileSync(join(runDir, "shift-log.jsonl"), "utf8").split(/\r?\n/);
+  } catch (e) {
+    // missing or unreadable log: empty
+  }
+  printStatusSummary(summariseShiftLog(lines), runDir);
+  process.exit(0);
+}
+
 if (command === "once") {
   const runDir = join(runsRoot, `smoke-${new Date().toISOString().replace(/[:.]/g, "-")}`);
   mkdirSync(runDir, { recursive: true });

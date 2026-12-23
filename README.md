@@ -2,7 +2,7 @@
 
 **A small crew of AI agents that does the boring repo-hygiene shift overnight, so you wake up to a checked repo and an honest morning report.**
 
-Built for the [WeMakeDevs Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) (Sonar × Future AGI): built with **Tirion** (Sonar's coding agent), run on **Omega** (Future AGI's agent framework), with **SonarQube Cloud** checking the code on every push.
+Built for the [WeMakeDevs Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) (Sonar × Future AGI): run on **Omega** (Future AGI's agent framework), with **SonarQube Cloud** checking the code on every push, and **Tirion** (Sonar's coding agent) building in the repo — the `status` command below was written by Tirion headlessly (`tirion --prompt`, GitHub Copilot Free as its model route), including a follow-up session where it fixed its own event-name mismatch against a real shift log. The full session transcript is in [`docs/tirion-sessions/`](docs/tirion-sessions/). Tirion is also the crew's Fixer: at shift end the top safe finding is handed to it headlessly (see below).
 
 ## The chore
 
@@ -37,6 +37,7 @@ npm install
 npm test          # offline test suite (echo model backend)
 npm run once      # one cycle against the bundled sample/ target
 npm run shift     # the full 6-hour unattended shift against sample/
+node bin/night-clerk.mjs status --run-id <id>   # how is a shift going? (written by Tirion)
 ```
 
 Point it at your own repo:
