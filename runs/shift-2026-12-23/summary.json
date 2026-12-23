@@ -1,0 +1,15 @@
+{
+  "runId": "shift-2026-12-23",
+  "startedAt": "2026-12-23T07:16:52.181Z",
+  "endedAt": "2026-12-23T13:46:52.924Z",
+  "model": "Pollinations keyless anonymous tier (model: openai, BYO Omega adapter)",
+  "cycles": 1,
+  "tirion": {
+    "status": "ran",
+    "briefPath": "/home/hatch/workspace/night-shift/night-shift-clerk/runs/shift-2026-12-23/tirion-brief.md",
+    "transcriptPath": "/home/hatch/workspace/night-shift/night-shift-clerk/runs/shift-2026-12-23/tirion-transcript.jsonl",
+    "startedAt": "2026-12-23T13:46:54.304Z",
+    "finishedAt": "2026-12-23T13:47:22.338Z",
+    "summary": "Tirion (tirion 0.6.0.998+810b44006d6a) ran headlessly on \"README tells users to run `npm run build`, but package.json has no \"build\" script\" and left its change in the working tree for review; transcript saved to /home/hatch/workspace/night-shift/night-shift-clerk/runs/shift-2026-12-23/tirion-transcript.jsonl. Nothing was committed or merged."
+  }
+}
