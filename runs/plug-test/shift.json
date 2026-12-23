@@ -1,0 +1,7 @@
+{
+  "runId": "plug-test",
+  "target": "/home/hatch/workspace/night-shift/night-shift-clerk/sample",
+  "startedAt": "2026-12-22T08:50:37.405Z",
+  "durationMs": 180000,
+  "intervalMs": 60000
+}

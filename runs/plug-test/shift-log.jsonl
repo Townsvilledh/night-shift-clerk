@@ -1,0 +1,30 @@
+{"at":"2026-12-22T08:50:37.406Z","event":"shift_started_or_resumed","runId":"plug-test","target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample","model":"Omega echo backend (offline, no key)","startedAt":"2026-12-22T08:50:37.405Z","deadline":"2026-12-22T08:53:37.405Z","intervalMs":60000}
+{"at":"2026-12-22T08:50:37.412Z","event":"cycle_started","cycle":1,"target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample"}
+{"at":"2026-12-22T08:50:37.429Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"at":"2026-12-22T08:50:58.984Z","event":"scout_scan","cycle":1,"findings":5,"startedAt":"2026-12-22T08:50:57.437Z"}
+{"at":"2026-12-22T08:50:58.987Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["analyst"]}
+{"at":"2026-12-22T08:50:59.043Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":2,"completed":["input","scout","analyst"],"next":["recorder"]}
+{"at":"2026-12-22T08:51:05.631Z","event":"shift_started_or_resumed","runId":"plug-test","target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample","model":"Omega echo backend (offline, no key)","startedAt":"2026-12-22T08:50:37.405Z","deadline":"2026-12-22T08:53:37.405Z","intervalMs":60000}
+{"at":"2026-12-22T08:51:05.637Z","event":"cycle_resumed_from_checkpoint","cycle":1,"completed":["input","scout","analyst"],"next":["recorder"]}
+{"at":"2026-12-22T08:51:25.663Z","event":"cycle_recorded","cycle":1,"findings":5}
+{"at":"2026-12-22T08:51:25.668Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":3,"completed":["input","scout","analyst","recorder"],"next":["final"]}
+{"at":"2026-12-22T08:51:25.672Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-22T08:51:25.673Z","event":"checkpoint","cycle":1,"phase":"finished","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-22T08:51:25.674Z","event":"cycle_finished","cycle":1,"status":"succeeded"}
+{"at":"2026-12-22T08:51:25.674Z","event":"sleeping_until_next_cycle","waitMs":60000,"nextCycle":2}
+{"at":"2026-12-22T08:52:25.691Z","event":"heartbeat","elapsedMs":108286}
+{"at":"2026-12-22T08:52:25.693Z","event":"cycle_started","cycle":2,"target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample"}
+{"at":"2026-12-22T08:52:25.697Z","event":"checkpoint","cycle":2,"phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"at":"2026-12-22T08:52:47.243Z","event":"scout_scan","cycle":2,"findings":5,"startedAt":"2026-12-22T08:52:45.709Z"}
+{"at":"2026-12-22T08:52:47.246Z","event":"checkpoint","cycle":2,"phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["analyst"]}
+{"at":"2026-12-22T08:52:47.300Z","event":"checkpoint","cycle":2,"phase":"after_superstep","superstep":2,"completed":["input","scout","analyst"],"next":["recorder"]}
+{"at":"2026-12-22T08:53:07.308Z","event":"cycle_recorded","cycle":2,"findings":5}
+{"at":"2026-12-22T08:53:07.310Z","event":"checkpoint","cycle":2,"phase":"after_superstep","superstep":3,"completed":["input","scout","analyst","recorder"],"next":["final"]}
+{"at":"2026-12-22T08:53:07.312Z","event":"checkpoint","cycle":2,"phase":"after_superstep","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-22T08:53:07.313Z","event":"checkpoint","cycle":2,"phase":"finished","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-22T08:53:07.313Z","event":"cycle_finished","cycle":2,"status":"succeeded"}
+{"at":"2026-12-22T08:53:07.313Z","event":"sleeping_until_next_cycle","waitMs":30092,"nextCycle":3}
+{"at":"2026-12-22T08:53:37.440Z","event":"heartbeat","elapsedMs":180035}
+{"at":"2026-12-22T08:53:37.442Z","event":"tirion_handoff_started","finding":"README tells users to run `npm run build`, but package.json has no \"build\" script"}
+{"at":"2026-12-22T08:53:37.448Z","event":"tirion_handoff_finished","status":"queued","summary":"Tirion is tirion binary not found, so the top safe finding (\"README tells users to run `npm run build`, but package.json has no \"build\" script\") was written up as a ready-to-run brief (/home/hatch/workspace/night-shift/night-shift-clerk/runs/plug-test/tirion-brief.md) instead of being fixed overnight. One command in the morning: `tirion --prompt \"$(cat /home/hatch/workspace/night-shift/night-shift-clerk/runs/plug-test/tirion-brief.md)\"`."}
+{"at":"2026-12-22T08:53:37.449Z","event":"shift_finished","runId":"plug-test","cycles":2,"endedAt":"2026-12-22T08:53:37.442Z"}

@@ -1,0 +1,42 @@
+{
+  "cycle": 1,
+  "finishedAt": "2026-12-23T06:58:01.875Z",
+  "findings": [
+    {
+      "kind": "docs-drift",
+      "severity": "high",
+      "title": "README tells users to run `npm run build`, but package.json has no \"build\" script",
+      "evidence": "README.md vs package.json scripts",
+      "safeFix": "docs"
+    },
+    {
+      "kind": "todo",
+      "severity": "medium",
+      "title": "FIXME in src/index.mjs:7 — retries are unbounded when the upstream hangs; cap them",
+      "evidence": "src/index.mjs:7",
+      "safeFix": null
+    },
+    {
+      "kind": "docs-drift",
+      "severity": "medium",
+      "title": "README.md links to docs/operations.md, which does not exist",
+      "evidence": "README.md: [link](docs/operations.md)",
+      "safeFix": "docs"
+    },
+    {
+      "kind": "todo",
+      "severity": "low",
+      "title": "TODO in src/index.mjs:3 — localise this greeting once the i18n catalogue lands",
+      "evidence": "src/index.mjs:3",
+      "safeFix": null
+    },
+    {
+      "kind": "dependency-ok",
+      "severity": "info",
+      "title": "@future-agi/omega-core@^1.9.0 is on the current major (latest 1.9.0)",
+      "evidence": "registry latest 1.9.0",
+      "safeFix": null
+    }
+  ],
+  "analystNote": "The `(docs-drift) README tells users to run `npm run build`, but package.json has no \"build\" script` is the highest priority. A missing build script breaks the first instruction a new user sees, creating immediate friction and likely generating support overhead.\n\nThe rest can wait: the `[medium]` retries and missing `docs/operations.md` are technical debt that won’t crash the system tonight, and the `[low]` i18n TODO and `[info]` dependency status are non-urgent."
+}

@@ -1,0 +1,12 @@
+{
+  "runId": "plug-test",
+  "startedAt": "2026-12-22T08:50:37.405Z",
+  "endedAt": "2026-12-22T08:53:37.442Z",
+  "model": "Omega echo backend (offline, no key)",
+  "cycles": 2,
+  "tirion": {
+    "status": "queued",
+    "briefPath": "/home/hatch/workspace/night-shift/night-shift-clerk/runs/plug-test/tirion-brief.md",
+    "summary": "Tirion is tirion binary not found, so the top safe finding (\"README tells users to run `npm run build`, but package.json has no \"build\" script\") was written up as a ready-to-run brief (/home/hatch/workspace/night-shift/night-shift-clerk/runs/plug-test/tirion-brief.md) instead of being fixed overnight. One command in the morning: `tirion --prompt \"$(cat /home/hatch/workspace/night-shift/night-shift-clerk/runs/plug-test/tirion-brief.md)\"`."
+  }
+}

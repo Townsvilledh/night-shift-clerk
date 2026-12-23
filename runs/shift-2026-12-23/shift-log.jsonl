@@ -1,0 +1,12 @@
+{"at":"2026-12-23T07:16:52.194Z","event":"shift_started_or_resumed","runId":"shift-2026-12-23","target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample","model":"Pollinations keyless anonymous tier (model: openai, BYO Omega adapter)","startedAt":"2026-12-23T07:16:52.181Z","deadline":"2026-12-23T13:46:52.181Z","intervalMs":1200000}
+{"at":"2026-12-23T07:16:52.200Z","event":"cycle_started","cycle":1,"target":"/home/hatch/workspace/night-shift/night-shift-clerk/sample"}
+{"at":"2026-12-23T07:16:52.220Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"at":"2026-12-23T07:16:54.063Z","event":"scout_scan","cycle":1,"findings":5,"startedAt":"2026-12-23T07:16:52.225Z"}
+{"at":"2026-12-23T07:16:54.066Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["analyst"]}
+{"at":"2026-12-23T07:16:56.860Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":2,"completed":["input","scout","analyst"],"next":["recorder"]}
+{"at":"2026-12-23T07:16:56.864Z","event":"cycle_recorded","cycle":1,"findings":5}
+{"at":"2026-12-23T07:16:56.874Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":3,"completed":["input","scout","analyst","recorder"],"next":["final"]}
+{"at":"2026-12-23T07:16:56.876Z","event":"checkpoint","cycle":1,"phase":"after_superstep","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-23T07:16:56.880Z","event":"checkpoint","cycle":1,"phase":"finished","superstep":4,"completed":["input","scout","analyst","recorder","final"],"next":[]}
+{"at":"2026-12-23T07:16:56.883Z","event":"cycle_finished","cycle":1,"status":"succeeded"}
+{"at":"2026-12-23T07:16:56.884Z","event":"sleeping_until_next_cycle","waitMs":1200000,"nextCycle":2}
